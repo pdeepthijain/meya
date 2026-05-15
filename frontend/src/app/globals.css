@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #F97316;
+  --primary-dark: #ea580c;
+  --background: #FFF7ED;
+  --accent: #7C2D12;
+  --text: #1c1917;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 px-6 rounded-2xl transition-all duration-200 shadow-md hover:shadow-lg active:scale-95 font-poppins;
+  }
+
+  .btn-secondary {
+    @apply bg-white hover:bg-orange-50 text-orange-600 border-2 border-orange-500 font-semibold py-3 px-6 rounded-2xl transition-all duration-200 font-poppins;
+  }
+
+  .btn-ghost {
+    @apply text-orange-600 hover:text-orange-700 font-medium transition-colors duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-3xl shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden;
+  }
+
+  .input-field {
+    @apply w-full border-2 border-orange-100 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-orange-400 bg-white transition-colors placeholder-stone-400 font-inter;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-stone-800 font-poppins;
+  }
+
+  .page-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #fff7ed; }
+::-webkit-scrollbar-thumb { background: #fdba74; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #f97316; }
+
+/* Smooth page transitions */
+.page-enter { animation: slideUp 0.35s ease-out; }
+
+/* Food card hover effect */
+.food-card:hover .food-card-img { transform: scale(1.05); }
+.food-card-img { transition: transform 0.4s ease; }

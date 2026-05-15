@@ -1,0 +1,17 @@
+{
+  "name": "meya",
+  "version": "1.0.0",
+  "description": "Meya – Homemade Food Marketplace",
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "setup:db": "cd backend && node src/setup.js",
+    "seed": "cd backend && node src/seed.js",
+    "dev": "concurrently -n \"API,WEB\" -c \"yellow,cyan\" \"cd backend && npm run dev\" \"cd frontend && npm run dev\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "start": "concurrently \"cd backend && node src/index.js\" \"cd frontend && npm start\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
